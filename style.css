@@ -1,0 +1,282 @@
+:root
+{
+    --bg: #14161a;
+    --panel: #1d2026;
+    --card: #23272f;
+    --line: #333944;
+    --text: #e8eaee;
+    --muted: #9aa3b2;
+    --accent: #f2b544;
+}
+
+*
+{
+    box-sizing: border-box;
+}
+
+body
+{
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Thanh trên ---------- */
+.topbar
+{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 14px 20px;
+    background: rgba(29, 32, 38, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand h1
+{
+    margin: 0;
+    font-size: 20px;
+}
+
+.info
+{
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.controls
+{
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.controls input,
+.controls select
+{
+    padding: 8px 10px;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.controls input
+{
+    width: 240px;
+}
+
+.tabs
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+}
+
+.tabs:empty
+{
+    display: none;
+}
+
+.tabs button
+{
+    padding: 5px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.tabs button.active
+{
+    color: #1a1a1a;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ---------- Lưới ảnh ---------- */
+main
+{
+    padding: 20px;
+}
+
+.grid
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.card
+{
+    overflow: hidden;
+    padding: 0;
+    color: inherit;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+}
+
+.card:hover
+{
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.card img
+{
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--ratio, 0.5);
+    object-fit: cover;
+    background: #2b303a;
+}
+
+.card .caption
+{
+    padding: 6px 8px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.empty
+{
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ---------- Xem ảnh lớn ---------- */
+.lightbox
+{
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.lightbox[hidden]
+{
+    display: none;
+}
+
+.lb-figure
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    max-height: 100vh;
+}
+
+.lb-figure img
+{
+    max-width: 90vw;
+    max-height: calc(100vh - 70px);
+    object-fit: contain;
+}
+
+.lb-figure figcaption
+{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.lb-figure a,
+.lb-figure figcaption button
+{
+    padding: 4px 10px;
+    font-size: 13px;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.lb-close,
+.lb-nav
+{
+    position: absolute;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.lb-close
+{
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+
+.lb-nav
+{
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.lb-prev
+{
+    left: 16px;
+}
+
+.lb-next
+{
+    right: 16px;
+}
+
+@media (max-width: 640px)
+{
+    .controls
+    {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .controls input
+    {
+        flex: 1;
+        width: auto;
+    }
+
+    .grid
+    {
+        grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+        gap: 8px;
+    }
+
+    .lb-nav
+    {
+        display: none;
+    }
+}

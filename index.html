@@ -1,30 +1,49 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website của tôi</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 80px 20px;
-            background: #f4f4f4;
-        }
-
-        h1 {
-            color: #2563eb;
-        }
-
-        a {
-            color: #2563eb;
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FarmSort – Screenshots</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Xin chào!</h1>
-    <p>Đây là website đầu tiên của tôi.</p>
-    <p>Website được triển khai bằng GitHub Pages.</p>
-    <a href="https://github.com">Truy cập GitHub</a>
+    <header class="topbar">
+        <div class="brand">
+            <h1>FarmSort Screenshots</h1>
+            <span id="infoText" class="info"></span>
+        </div>
+        <div class="controls">
+            <input id="searchInput" type="search" placeholder="Tìm level (vd: 12, 100-120)…" autocomplete="off">
+            <select id="sortSelect">
+                <option value="asc">Level tăng dần</option>
+                <option value="desc">Level giảm dần</option>
+                <option value="newest">Mới cập nhật</option>
+            </select>
+        </div>
+        <nav id="groupTabs" class="tabs"></nav>
+    </header>
+
+    <main>
+        <div id="grid" class="grid"></div>
+        <p id="emptyText" class="empty" hidden>Không có ảnh nào khớp.</p>
+    </main>
+
+    <div id="lightbox" class="lightbox" hidden>
+        <button id="closeButton" class="lb-close" title="Đóng (Esc)">✕</button>
+        <button id="prevButton" class="lb-nav lb-prev" title="Ảnh trước (←)">‹</button>
+        <figure class="lb-figure">
+            <img id="lightboxImg" alt="">
+            <figcaption>
+                <span id="lightboxText"></span>
+                <a id="downloadLink" download>Tải ảnh</a>
+                <button id="copyLinkButton" type="button">Copy link</button>
+            </figcaption>
+        </figure>
+        <button id="nextButton" class="lb-nav lb-next" title="Ảnh sau (→)">›</button>
+    </div>
+
+    <!-- images.js do build.ps1 sinh ra, khai báo window.GALLERY_DATA -->
+    <script src="images.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
